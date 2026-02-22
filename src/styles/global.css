@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+html {
+    scroll-behavior: smooth;
+}
+
+@theme {
+  --color-primary: #c587ad;
+  --color-secondary: #E8B0D1;
+  --color-dark: #14010A;
+  --color-light: #d9d9d9;
+
+
+;
+}

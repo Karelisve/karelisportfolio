@@ -1,0 +1,82 @@
+---
+const navLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Contact', href: '#contact' },
+];
+---
+
+<nav class="bg-dark text-light fixed top-0 left-0 w-full z-50 h-20">
+  <div class="container mx-auto relative flex items-center justify-center h-20">
+    
+    <!--logo -->
+    <a href="/" class="absolute left-4 flex items-center">
+        <img src="/assets/logowhite.png" alt="Logo" class="h-24 w-auto"/>
+    </a>
+
+    <!--nav links -->
+    <div class="hidden md:flex space-x-8">
+        {navLinks.map(link => (
+            <a href={link.href} 
+            class="hover:text-secondary transition-colors duration-300">
+                {link.name}
+            </a>
+        ))}
+    </div>
+
+    <!--mobile menu button -->
+    <button id="menu-button" class="md:hidden absolute right-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16m-7 6h7"/>
+        </svg>
+        </button>
+
+    </div>
+
+    <!-- Mobile menu animado -->
+    <div id="mobile-menu"
+        class="md:hidden overflow-hidden max-h-0 opacity-0 transition-all duration-500 ease-in-out">
+        <div class="flex flex-col items-center py-4 space-y-4">
+        {navLinks.map(link => (
+            <a href={link.href}
+            class="hover:text-hover transition-colors duration-300">
+            {link.name}
+            </a>
+        ))}
+        </div>
+    </div>
+</nav>
+
+<script>
+    const button = document.getElementById("menu-button");
+    const menu = document.getElementById("mobile-menu");
+    const links = menu?.querySelectorAll("a");
+
+    let open = false;
+
+    function closeMenu() {
+        open = false;
+        menu?.classList.remove("max-h-96", "opacity-100");
+        menu?.classList.add("max-h-0", "opacity-0");
+    }
+
+    button?.addEventListener("click", () => {
+        open = !open;
+
+        if (open) {
+        menu?.classList.remove("max-h-0", "opacity-0");
+        menu?.classList.add("max-h-96", "opacity-100");
+        } else {
+        closeMenu();
+        }
+    });
+
+    links?.forEach(link => {
+        link.addEventListener("click", () => {
+        closeMenu();
+        });
+    });
+</script>
+

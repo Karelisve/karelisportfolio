@@ -1,0 +1,113 @@
+---
+
+---
+
+<main id="contact" class="grow pt-12 md:pt-20 pb-8 px-4 sm:px-10 lg:scroll-mt-16 scroll-mt-52">
+  <div class="max-w-3xl mx-auto flex flex-col gap-12">
+
+    <!-- Header -->
+    <div class="flex flex-col gap-4 text-left">
+      <p class="text-4xl md:text-5xl text-light font-black leading-tight tracking-[-0.033em]">
+        Let’s work together
+      </p>
+      <p class="text-light  text-lg leading-relaxed">
+        I'd love to hear from you. Have an idea, a project, or just want to say hi?
+        Send me a message and I’ll get back to you soon.
+      </p>
+    </div>
+
+      <!-- FORM -->
+      <form
+        name="contact"
+        method="POST"
+        action="/success"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="flex flex-col gap-6 text-left"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="bot-field" />
+
+        <!-- Name + Email -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-light">
+          <label class="flex flex-col w-full">
+            <span class="text-base font-medium pb-2 text-primary">Name</span>
+            <input
+              type="text"
+              name="name"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+              class="w-full h-12 rounded-lg bg-background-light dark:bg-background-dark
+                     border border-subtle-gray dark:border-subtle-gray-dark
+                     focus:border-secondary focus:ring-2
+                     p-3 text-base transition"
+            />
+          </label>
+
+          <label class="flex flex-col w-full">
+            <span class="text-base font-medium pb-2 text-primary">Email</span>
+            <input
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+              class="w-full h-12 rounded-lg bg-background-light dark:bg-background-dark
+                     border border-subtle-gray dark:border-subtle-gray-dark
+                     focus:border-secondary focus:ring-2
+                     p-3 text-base transition"
+            />
+          </label>
+        </div>
+
+        <!-- Subject -->
+        <label class="flex flex-col w-full text-light">
+          <span class="text-base font-medium pb-2 text-primary">Subject</span>
+          <input
+            type="text"
+            name="subject"
+            placeholder="Project idea, collaboration, feedback…"
+            required
+            class="w-full h-12 rounded-lg bg-background-light dark:bg-background-dark
+                   border border-subtle-gray dark:border-subtle-gray-dark
+                   focus:border-secondary focus:ring-2
+                   p-3 text-base transition"
+          />
+        </label>
+
+        <!-- Message -->
+        <label class="flex flex-col w-full text-light">
+          <span class="text-base font-medium pb-2 text-primary">Message</span>
+          <textarea
+            name="message"
+            placeholder="Tell me a bit about what you’re looking for…"
+            required
+            class="w-full min-h-32 rounded-lg bg-background-light dark:bg-background-dark
+                   border border-subtle-gray dark:border-subtle-gray-dark
+                   focus:border-secondary focus:ring-2
+                   p-3 text-base resize-y transition"
+          ></textarea>
+        </label>
+
+        <!-- Button -->
+        <button
+          type="submit"
+          class="group relative flex h-12 items-center justify-center rounded-lg
+                 bg-primary px-6 text-dark font-bold
+                 transition-all duration-300 hover:bg-secondary active:scale-95"
+        >
+          <span class="group-active:opacity-0">Send message</span>
+          <span class="absolute opacity-0 group-active:opacity-100">
+            Sending…
+          </span>
+        </button>
+
+        <p class="text-sm text-light  text-center">
+          I usually reply within 24–48 hours.
+        </p>
+      </form>
+
+    </div>
+  </div>
+</main>
